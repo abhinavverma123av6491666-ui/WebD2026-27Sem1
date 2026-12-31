@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FOODIE JUNCTION – Where Every Bite Tells a Story</title>
+    <style>
+        /* =========================================
+           GLOBAL THEME: ORANGE, CREAM, DARK BROWN, BLACK
+        ========================================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #fdf6ec; /* Warm Cream */
+            color: #2b1810; /* Dark Brown */
+            line-height: 1.6;
+        }
+
+        /* =========================================
+           NAVIGATION BAR
+        ========================================= */
+        header {
+            background-color: #140d09; /* Near Black */
+            border-bottom: 4px solid #f26419; /* Warm Orange */
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .logo {
+            color: #fdf6ec;
+            text-decoration: none;
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 0.8px;
+        }
+
+        .logo span {
+            color: #f26419;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        nav ul li a {
+            color: #fdf6ec;
+            text-decoration: none;
+            font-size: 15px;
+            padding: 6px 12px;
+            border-radius: 5px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        nav ul li a:hover {
+            background-color: #f26419;
+            color: #140d09;
+            font-weight: 600;
+        }
+
+        /* =========================================
+           HERO SECTION
+        ========================================= */
+        .hero {
+            min-height: 78vh;
+            background: linear-gradient(rgba(20, 13, 9, 0.72), rgba(43, 24, 16, 0.72)),
+                        url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1600&q=80')
+                        no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fdf6ec;
+            padding: 30px 20px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            color: #ff9f45;
+            margin-bottom: 10px;
+        }
+
+        .tagline {
+            font-size: 22px;
+            font-style: italic;
+            margin-bottom: 14px;
+        }
+
+        .hero p {
+            max-width: 680px;
+            font-size: 17px;
+            margin-bottom: 24px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #f26419;
+            color: #140d09;
+            padding: 12px 28px;
+            border-radius: 28px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s, color 0.3s, transform 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #ff9f45;
+            transform: translateY(-3px);
+        }
+
+        /* =========================================
+           MAIN LAYOUT & SECTION BANNERS
+        ========================================= */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 25px 20px 55px;
+        }
+
+        .page-section {
+            padding-top: 60px;
+            margin-bottom: 20px;
+        }
+
+        .banner {
+            background-color: #2b1810;
+            color: #fdf6ec;
+            padding: 26px 20px;
+            border-radius: 12px;
+            border-left: 6px solid #f26419;
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .banner h2 {
+            color: #ff9f45;
+            font-size: 30px;
+            margin-bottom: 6px;
+        }
+
+        .intro-strip {
+            background-color: #ffffff;
+            padding: 26px;
+            border-radius: 12px;
+            box-shadow: 0 6px 16px rgba(20, 13, 9, 0.08);
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .category-title {
+            font-size: 23px;
+            color: #2b1810;
+            border-bottom: 3px solid #f26419;
+            display: inline-block;
+            padding-bottom: 4px;
+            margin: 26px 0 16px;
+        }
+
+        /* =========================================
+           MENU & FEATURED CARDS
+        ========================================= */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 16px rgba(20, 13, 9, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 24px rgba(20, 13, 9, 0.16);
+        }
+
+        .card img {
+            width: 100%;
+            height: 195px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-body {
+            padding: 16px;
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .card-body h3 {
+            font-size: 19px;
+            color: #140d09;
+        }
+
+        .price {
+            color: #f26419;
+            font-weight: bold;
+            font-size: 17px;
+            white-space: nowrap;
+        }
+
+        .card-body p {
+            color: #5c4338;
+            font-size: 14.5px;
+        }
+
+        /* =========================================
+           OFFERS CARDS
+        ========================================= */
+        .offer-card {
+            background: linear-gradient(145deg, #2b1810, #140d09);
+            color: #fdf6ec;
+            border-radius: 14px;
+            padding: 24px;
+            border-top: 5px solid #f26419;
+            box-shadow: 0 8px 20px rgba(20, 13, 9, 0.16);
+        }
+
+        .offer-badge {
+            display: inline-block;
+            background-color: #f26419;
+            color: #140d09;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 4px 10px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .offer-card h3 {
+            font-size: 22px;
+            color: #ff9f45;
+            margin-bottom: 8px;
+        }
+
+        .offer-price {
+            font-size: 28px;
+            font-weight: bold;
+            color: #ffffff;
+            margin: 12px 0;
+        }
+
+        /* =========================================
+           ABOUT US
+        ========================================= */
+        .about-row {
+            display: flex;
+            gap: 26px;
+            align-items: center;
+            background-color: #ffffff;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 6px 16px rgba(20, 13, 9, 0.08);
+            margin-bottom: 24px;
+        }
+
+        .about-row img {
+            width: 45%;
+            height: 270px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .about-text {
+            width: 55%;
+        }
+
+        .about-text h3 {
+            font-size: 25px;
+            color: #2b1810;
+            margin-bottom: 10px;
+        }
+
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 18px;
+        }
+
+        .reason-box {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            border-bottom: 4px solid #f26419;
+            box-shadow: 0 4px 12px rgba(20, 13, 9, 0.08);
+        }
+
+        /* =========================================
+           GALLERY
+        ========================================= */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 18px;
+        }
+
+        .gallery-item {
+            background-color: #ffffff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 14px rgba(20, 13, 9, 0.12);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 215px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .gallery-label {
+            padding: 10px;
+            text-align: center;
+            font-weight: bold;
+            color: #2b1810;
+        }
+
+        /* =========================================
+           CONTACT & RESERVATION
+        ========================================= */
+        .contact-wrap {
+            display: flex;
+            gap: 26px;
+            flex-wrap: wrap;
+        }
+
+        .form-card,
+        .info-card {
+            flex: 1;
+            min-width: 300px;
+            background-color: #ffffff;
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: 0 6px 16px rgba(20, 13, 9, 0.1);
+        }
+
+        .form-card { border-top: 5px solid #f26419; }
+        .info-card { border-top: 5px solid #2b1810; }
+
+        .form-card h3,
+        .info-card h3 {
+            font-size: 22px;
+            margin-bottom: 16px;
+            color: #140d09;
+        }
+
+        .field {
+            margin-bottom: 14px;
+        }
+
+        .field label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .field input,
+        .field textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #c9b8ad;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        .info-block {
+            margin-bottom: 16px;
+        }
+
+        .info-block h4 {
+            color: #f26419;
+            margin-bottom: 3px;
+        }
+
+        /* =========================================
+           FOOTER
+        ========================================= */
+        footer {
+            background-color: #140d09;
+            color: #fdf6ec;
+            text-align: center;
+            padding: 26px 20px;
+            border-top: 4px solid #f26419;
+        }
+
+        footer span {
+            color: #ff9f45;
+            font-weight: bold;
+        }
+
+        /* =========================================
+           RESPONSIVE MEDIA QUERIES
+        ========================================= */
+        @media (max-width: 768px) {
+            nav { flex-direction: column; }
+            nav ul { justify-content: center; }
+            .hero h1 { font-size: 34px; }
+            .about-row { flex-direction: column; }
+            .about-row img,
+            .about-text { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav>
+            <a href="#home" class="logo">FOODIE <span>JUNCTION</span></a>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#offers">Special Offers</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact &amp; Reservation</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <h1>Welcome to Foodie Junction</h1>
+        <div class="tagline">Where Every Bite Tells a Story</div>
+        <p>Freshly prepared Indian classics, comfort mains, crispy starters, and handcrafted drinks served in a warm, inviting dining space.</p>
+        <a href="#menu" class="btn">Explore Menu</a>
+    </section>
+
+    <main>
+        <!-- Home Intro & Featured Picks -->
+        <section class="intro-strip">
+            <h2>Crafted for Cravings, Built for Gathering</h2>
+            <p>From quick college hangouts to family dinners, Foodie Junction brings together bold spices, generous portions, and everyday combos.</p>
+        </section>
+
+        <!-- Menu Section -->
+        <section id="menu" class="page-section">
+            <div class="banner">
+                <h2>Our Menu</h2>
+                <p>Six curated categories made fresh to order</p>
+            </div>
+
+            <h3 class="category-title">Starters</h3>
+            <div class="card-grid">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=800&q=80" alt="Paneer Tikka">
+                    <div class="card-body">
+                        <div class="card-top"><h3>Paneer Tikka</h3><span class="price">₹240</span></div>
+                        <p>Char-grilled cottage cheese cubes marinated in yogurt, Kashmiri chili, and roasted spices.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80" alt="Crispy Bruschetta">
+                    <div class="card-body">
+                        <div class="card-top"><h3>Crispy Bites Platter</h3><span class="price">₹210</span></div>
+                        <p>Golden crunchy starters served with mint chutney and spicy garlic dip.</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="category-title">Main Course</h3>
+            <div class="card-grid">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=800&q=80" alt="Creamy Pasta">
+                    <div class="card-body">
+                        <div class="card-top"><h3>Arrabbiata &amp; Alfredo Pasta</h3><span class="price">₹290</span></div>
+                        <p>Penne tossed in herb-rich tomato or velvety parmesan sauce with garlic toast.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80" alt="Junction Burger">
+                    <div class="card-body">
+                        <div class="card-top"><h3>Junction Signature Burger</h3><span class="price">₹220</span></div>
+                        <p>Toasted brioche bun, crisp patty, cheddar melt, caramelized onions, and house sauce.</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="category-title">Indian Food</h3>
+            <div class="card-grid">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80" alt="Dum Biryani">
+                    <div class="card-body">
+                        <div class="card-top"><h3>Royal Dum Biryani</h3><span class="price">₹320</span></div>
+                        <p>Fragrant basmati rice slow-cooked with saffron, whole spices, and raita.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=800&q=80" alt="Butter Curry">
+                    <div class="card-body">
+                        <div class="card-top"><h3>Butter Masala Feast</h3><span class="price">₹310</span></div>
+                        <p>Rich tomato-butter gravy served hot with two butter naans.</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="category-title">Chinese Food</h3>
+            <div class="card-grid">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=800&q=80" alt="Hakka Noodles">
+                    <div class="card-body">
+                        <div class="card-top"><h3>Wok Hakka Noodles</h3><span class="price">₹230</span></div>
+                        <p>High-flame stir-fried noodles with bell peppers, spring onions, and soy glaze.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1525755662778-989d0524087e?auto=format&fit=crop&w=800&q=80" alt="Chilli Paneer">
+                    <div class="card-body">
+                        <div class="card-top"><h3>Chilli Paneer Dry</h3><span class="price">₹250</span></div>
+                        <p>Crispy tossed cubes glazed with ginger, garlic, green chilies, and sesame.</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="category-title">Desserts</h3>
+            <div class="card-grid">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80" alt="Chocolate Brownie">
+                    <div class="card-body">
+                        <div class="card-top"><h3>Sizzling Fudge Brownie</h3><span class="price">₹180</span></div>
+                        <p>Warm dark chocolate brownie topped with vanilla scoop and choco drizzle.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=800&q=80" alt="Pastry">
+                    <div class="card-body">
+                        <div class="card-top"><h3>Caramel Glaze Tart</h3><span class="price">₹160</span></div>
+                        <p>Crisp pastry shell filled with silky custard and roasted caramel.</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="category-title">Beverages</h3>
+            <div class="card-grid">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80" alt="Fresh Mojito">
+                    <div class="card-body">
+                        <div class="card-top"><h3>Mint Lime Cooler</h3><span class="price">₹120</span></div>
+                        <p>Chilled sparkling limeade muddled with fresh mint leaves.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=80" alt="Cold Coffee">
+                    <div class="card-body">
+                        <div class="card-top"><h3>Classic Cold Coffee</h3><span class="price">₹150</span></div>
+                        <p>Thick blended espresso shake finished with cocoa dust.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section id="about" class="page-section">
+            <div class="banner">
+                <h2>About Us</h2>
+                <p>Our story, kitchen philosophy, and dining room</p>
+            </div>
+
+            <div class="about-row">
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80" alt="Foodie Junction Interior">
+                <div class="about-text">
+                    <h3>Our Story</h3>
+                    <p>Foodie Junction started with a simple goal: serve bold, comforting food from India and beyond without losing homestyle care. Every spice blend is roasted in small batches, and every plate is finished to order.</p>
+                </div>
+            </div>
+
+            <div class="reasons-grid">
+                <div class="reason-box">
+                    <h4>Fresh Daily Prep</h4>
+                    <p>Sauces, doughs, and marinades are prepared every morning.</p>
+                </div>
+                <div class="reason-box">
+                    <h4>Balanced Menu</h4>
+                    <p>Indian classics, Indo-Chinese favorites, and cafe staples under one roof.</p>
+                </div>
+                <div class="reason-box">
+                    <h4>Cozy Ambience</h4>
+                    <p>Warm lighting and comfortable seating for groups and families.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Special Offers Section -->
+        <section id="offers" class="page-section">
+            <div class="banner">
+                <h2>Special Offers</h2>
+                <p>Value combos for families, students, and weekends</p>
+            </div>
+
+            <div class="card-grid">
+                <div class="offer-card">
+                    <span class="offer-badge">Family Combo</span>
+                    <h3>Grand Family Table</h3>
+                    <p>2 Biryanis, 1 Main Curry, 4 Naans, 1 Starter, and 2 Desserts.</p>
+                    <div class="offer-price">₹999</div>
+                </div>
+                <div class="offer-card">
+                    <span class="offer-badge">Student Special</span>
+                    <h3>Campus Lunch Box</h3>
+                    <p>Signature Burger or Noodles + Fries + Cold Coffee (Valid Mon–Fri).</p>
+                    <div class="offer-price">₹279</div>
+                </div>
+                <div class="offer-card">
+                    <span class="offer-badge">Weekend Deal</span>
+                    <h3>Pizza &amp; Sip Night</h3>
+                    <p>2 Medium Pizzas + Garlic Bread + 2 Mint Lime Coolers.</p>
+                    <div class="offer-price">₹699</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery" class="page-section">
+            <div class="banner">
+                <h2>Food Gallery</h2>
+                <p>Hover over any dish to zoom in</p>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=80" alt="Pizza">
+                    <div class="gallery-label">Wood-Fired Pizza</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80" alt="Burgers">
+                    <div class="gallery-label">Gourmet Burgers</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=800&q=80" alt="Pasta">
+                    <div class="gallery-label">Creamy Pasta</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80" alt="Biryani">
+                    <div class="gallery-label">Dum Biryani</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80" alt="Desserts">
+                    <div class="gallery-label">Chocolate Desserts</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80" alt="Beverages">
+                    <div class="gallery-label">Chilled Beverages</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact & Reservation Section -->
+        <section id="contact" class="page-section">
+            <div class="banner">
+                <h2>Contact &amp; Reservation</h2>
+                <p>Book a table or reach out to our team</p>
+            </div>
+
+            <div class="contact-wrap">
+                <div class="form-card">
+                    <h3>Reservation Enquiry</h3>
+                    <form action="#" method="post">
+                        <div class="field">
+                            <label for="cust-name">Customer Name</label>
+                            <input type="text" id="cust-name" name="name" placeholder="Your full name" required>
+                        </div>
+                        <div class="field">
+                            <label for="cust-email">Email</label>
+                            <input type="email" id="cust-email" name="email" placeholder="you@example.com" required>
+                        </div>
+                        <div class="field">
+                            <label for="cust-phone">Phone Number</label>
+                            <input type="tel" id="cust-phone" name="phone" placeholder="+91 98765 43210" required>
+                        </div>
+                        <div class="field">
+                            <label for="res-date">Preferred Date</label>
+                            <input type="date" id="res-date" name="date" required>
+                        </div>
+                        <div class="field">
+                            <label for="guests">Number of Guests</label>
+                            <input type="number" id="guests" name="guests" min="1" max="30" value="4" required>
+                        </div>
+                        <div class="field">
+                            <label for="requests">Special Requests</label>
+                            <textarea id="requests" name="requests" rows="3" placeholder="Window seating, spice level, birthday cake..."></textarea>
+                        </div>
+                        <button type="submit" class="btn">Request Reservation</button>
+                    </form>
+                </div>
+
+                <div class="info-card">
+                    <h3>Visit Foodie Junction</h3>
+                    <div class="info-block">
+                        <h4>Address</h4>
+                        <p>14 Heritage Market Road, Sector 18, Noida / Delhi NCR</p>
+                    </div>
+                    <div class="info-block">
+                        <h4>Opening Hours</h4>
+                        <p>Daily: 11:00 AM – 11:00 PM IST</p>
+                    </div>
+                    <div class="info-block">
+                        <h4>Phone</h4>
+                        <p>+91 98110 55420</p>
+                    </div>
+                    <div class="info-block">
+                        <h4>Email</h4>
+                        <p>reservations@foodiejunction-demo.com</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 <span>FOODIE JUNCTION</span> – Where Every Bite Tells a Story</p>
+        <p>Single-File HTML5 &amp; CSS3 Restaurant Project</p>
+    </footer>
+
+</body>
+</html>
